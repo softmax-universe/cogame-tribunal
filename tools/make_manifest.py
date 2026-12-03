@@ -556,7 +556,7 @@ manifest = {
             "different PLAYER_PROMPT.",
             {
                 "COWORLD_LLM_ENABLED": "true",
-                "COWORLD_LLM_MODEL": "anthropic/claude-haiku-4.5",
+                "COWORLD_LLM_MODEL": "anthropic/claude-haiku-5.5",
             },
         ),
         player_entry(

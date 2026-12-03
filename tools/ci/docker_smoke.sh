@@ -223,7 +223,7 @@ else
   test -s "${fixture_port_file}" || { echo "FAIL: llm_fixture did not start" >&2; exit 1; }
   fixture_port="$(cat "${fixture_port_file}")"
   game_env+=(-e "COWORLD_LLM_ENDPOINT=http://host.docker.internal:${fixture_port}")
-  game_env+=(-e "COWORLD_LLM_MODEL=anthropic/claude-haiku-4.5")
+  game_env+=(-e "COWORLD_LLM_MODEL=anthropic/claude-haiku-5.5")
   echo "started local HTTP LLM fixture on port ${fixture_port}"
 fi
 
