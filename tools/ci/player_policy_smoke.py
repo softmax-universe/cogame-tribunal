@@ -110,7 +110,7 @@ def run_episode(
     })
     if llm_endpoint:
         game_env["COWORLD_LLM_ENDPOINT"] = llm_endpoint
-        game_env["COWORLD_LLM_MODEL"] = "anthropic/claude-haiku-4.5"
+        game_env["COWORLD_LLM_MODEL"] = "anthropic/claude-haiku-5.5"
 
     game_proc = subprocess.Popen(
         [str(game_bin)], env=game_env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True
@@ -176,7 +176,7 @@ def main() -> None:
         seen_slots = {c["slot"] for c in calls}
         assert seen_slots == {0, 2}, f"expected calls only from model slots {{0, 2}}, got {seen_slots}"
         models_by_slot = {c["slot"]: c["model"] for c in calls}
-        assert models_by_slot[0] == "anthropic/claude-haiku-4.5", f"unexpected slot 0 model: {models_by_slot}"
+        assert models_by_slot[0] == "anthropic/claude-haiku-5.5", f"unexpected slot 0 model: {models_by_slot}"
         assert models_by_slot[2] == "openai/gpt-4o-mini", f"expected per-seat override for slot 2: {models_by_slot}"
         assert any(c["fenced"] for c in calls), "expected at least one single-fenced JSON response"
         model_events = [e for e in replay["events"] if e.get("seat") in (0, 2) and e.get("kind") in ("argue", "whisper", "vote")]

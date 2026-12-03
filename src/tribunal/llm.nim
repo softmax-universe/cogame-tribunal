@@ -101,7 +101,7 @@ proc newLlmClient*(config: GameConfig): LlmClient =
   if sidecarEndpoint.len > 0:
     result.transport = ltSidecar
     result.sidecarEndpoint = sidecarEndpoint.strip(chars = {'/'}, leading = false)
-    result.model = getEnv("COWORLD_LLM_MODEL", "anthropic/claude-haiku-4.5")
+    result.model = getEnv("COWORLD_LLM_MODEL", "anthropic/claude-haiku-5.5")
     result.curl = newCurly()
     echo "tribunal llm: sidecar transport, model ", result.model
     return
@@ -512,9 +512,12 @@ proc requestFor(client: LlmClient, system, user: string, slot: int,
   var headers: HttpHeaders
   headers["content-type"] = "application/json"
   if client.transport == ltSidecar:
+    ## Reasoning is turned off explicitly. On Chat Completions the hosted
+    ## sidecar expects it (e.g. for Haiku 5.5); no temperature or top_p.
     let body = %*{
       "model": selectedModel,
       "max_tokens": client.maxOutputTokens,
+      "reasoning": {"enabled": false},
       "messages": [
         {"role": "system", "content": system},
         {"role": "user", "content": user}
